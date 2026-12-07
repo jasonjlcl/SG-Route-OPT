@@ -1,6 +1,6 @@
 # SG Route Optimization Architecture
 
-This document translates the planned FYP architecture into the current codebase and records production-oriented implementation status (updated February 22, 2026).
+This document maps the final-year project architecture to the implementation and preserves the February 2026 deployment history. The repo records cloud decommissioning on May 2, 2026. Use the [local setup](docs/CONFIGURATION.md) for a running demo and the [deployment archive](docs/DEPLOYMENT.md) for cloud references.
 
 ## 1) Layered Architecture
 
@@ -138,7 +138,7 @@ Implemented:
 - Optional Vertex training trigger:
   - `POST /api/v1/ml/models/train/vertex`
 
-Current production behavior:
+Cloud deployment behavior recorded in February 2026:
 - Baseline training supports both local artifact mode and Vertex-integrated registration mode.
 - Model selection for prediction is rollout-driven (`active_version`, optional canary split).
 - `GET /api/v1/ml/config` exposes both `feature_vertex_ai` and `feature_vertex_batch_override` operator flags.
@@ -156,7 +156,7 @@ Implemented:
 - Job state with progress and step metadata:
   - `GET /api/v1/jobs/{job_id}`
   - `GET /api/v1/jobs/{job_id}/events`
-- Cloud callbacks are OIDC-validated and confirmed 2xx for production payload format.
+- Cloud callbacks are OIDC-validated and were reported to return 2xx for the former production payload format.
 
 ### C) Interactive route editing
 
@@ -175,7 +175,7 @@ Implemented:
 - Vertex batch override in `BUILD_MATRIX` is guarded by explicit feature flag and bounded timeouts/output-wait windows.
 - Vertex batch output parsing now handles Vertex `prediction.results-*` files, array-style `instance` payloads, and `outputUriPrefix` fallback when `outputInfo.gcsOutputDirectory` lags.
 - Async optimize job payload now captures Vertex batch diagnostics (`vertex_batch_used`, `reason`, optional `job_name`/`state`) when override is unavailable.
-- Production async optimize smoke now confirms Vertex path success (`vertex_batch_used=true`) on Cloud Run revision `sg-route-opt-api-00057-bm7` (job `job_4862727f186b46b59e43eb293f0973c7`, Vertex job `624073179198914560`).
+- A February 2026 async optimize smoke test recorded Vertex path success (`vertex_batch_used=true`) on Cloud Run revision `sg-route-opt-api-00057-bm7` (job `job_4862727f186b46b59e43eb293f0973c7`, Vertex job `624073179198914560`).
 - Pipeline step leases support stale-lock reclaim for Cloud Tasks redelivery safety.
 - Slow optimize and retry/failure conditions are surfaced through Phase 7 log markers for alerting.
 
@@ -208,7 +208,7 @@ flowchart LR
     Backend --> OneMap
 ```
 
-## 7) Deployment View (Current Cloud Run Production)
+## 7) Deployment View (Archived Cloud Run topology)
 
 ```mermaid
 flowchart LR
